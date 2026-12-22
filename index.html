@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Торт «Наполеон»</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center;background:linear-gradient(135deg,#f7eee6,#e8d8c7);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#38291f}.card{position:relative;width:min(100%,460px);background:#fffaf5;border-radius:24px;padding:22px;box-shadow:0 14px 40px #51351d22;text-align:center}.cake{width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#f2dfc7,#e7c49b);font-size:clamp(100px,35vw,190px)}h1{font-size:clamp(22px,6vw,30px);margin:20px 0 18px}.photo-note{margin:12px 0 0;font-size:14px;color:#806f62}.choices{display:flex;gap:12px;justify-content:center;margin:16px 0 20px;position:relative;min-height:54px}.choice{flex:1;max-width:150px;padding:13px;border:2px solid #d8c4b2;border-radius:13px;background:white;font-size:17px;cursor:pointer;position:relative}.choice:has(input:checked){border-color:#9a5a32;background:#fff0e4}.choice input{margin-right:7px;accent-color:#9a5a32}.choice.no{transition:left .16s ease,top .16s ease;z-index:5}.choice.no.running{position:absolute;flex:none;max-width:150px;margin:0}button{border:0;border-radius:13px;padding:14px 22px;background:#87502f;color:white;font-size:16px;font-weight:650;cursor:pointer;width:100%}button:disabled{opacity:.45;cursor:not-allowed}#result{margin-top:18px;padding:16px;border-radius:14px;background:#f5e9dd}#result a{display:inline-block;margin-top:8px;color:#784321;font-weight:700;overflow-wrap:anywhere}.hint{font-size:13px;color:#806f62;margin:14px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="cake" role="img" aria-label="Торт Наполеон">🍰</div>
+<p class="photo-note">Щоб отримати посилання виберіть один з варіантів</p>
+<h1>Ви полюбляєте торт «Наполеон»?</h1>
+<form id="poll">
+<div class="choices">
+<label class="choice yes"><input type="radio" name="answer" value="Так">Так</label>
+<label class="choice no" id="noChoice"><input type="radio" name="answer" value="Так"><span id="noText">Ні</span></label>
+</div>
+<button id="confirm" type="submit" disabled>Точно так</button>
+</form>
+<section id="result" hidden aria-live="polite">
+<strong>Дякую за відповідь!</strong><br>
+<a href="https://www.tiktok.com/@matviykosuper" target="_blank" rel="noopener noreferrer">Мій TikTok</a>
+</section>
+<p class="hint">Оберіть один варіант і натисніть «Точно так».</p>
+</main>
+<script>
+const form=document.getElementById('poll'),confirmButton=document.getElementById('confirm'),noChoice=document.getElementById('noChoice');let caught=false;
+function runAway(){if(caught)return;noChoice.classList.add('running');const card=document.querySelector('.card'),r=card.getBoundingClientRect(),b=noChoice.getBoundingClientRect();noChoice.style.left=(8+Math.random()*Math.max(0,card.clientWidth-b.width-20))+'px';noChoice.style.top=(8+Math.random()*Math.max(0,card.clientHeight-b.height-20))+'px'}
+document.querySelector('.card').addEventListener('pointermove',e=>{if(caught)return;const r=noChoice.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<85)runAway()});
+noChoice.addEventListener('focus',runAway);noChoice.addEventListener('pointerdown',e=>{if(caught)return;e.preventDefault();caught=true;noChoice.classList.remove('running');noChoice.style.left=noChoice.style.top='';document.getElementById('noText').textContent='Так';noChoice.querySelector('input').checked=true;confirmButton.disabled=false});
+form.addEventListener('change',()=>confirmButton.disabled=!form.querySelector('input:checked'));
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.querySelector('input:checked'))return;document.getElementById('result').hidden=false;confirmButton.disabled=true;form.querySelectorAll('input').forEach(x=>x.disabled=true)});
+</script>
+</body></html>
